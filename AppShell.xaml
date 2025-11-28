@@ -8,12 +8,15 @@
     Title="LupeaEliseiLab7">
     <TabBar>
         <ShellContent
-            Title="Shopping Lists"
+            Title="Welcome"
             ContentTemplate="{DataTemplate local:MainPage}"
             Route="MainPage" />
         <ShellContent
             Title="About"
             ContentTemplate="{DataTemplate local:AboutPage}"
             Route="AboutPage" />
+        <ShellContent
+            Title="My Shopping List"
+            ContentTemplate="{DataTemplate local:ListEntryPage}" />
     </TabBar>
 </Shell>
