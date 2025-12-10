@@ -1,6 +1,6 @@
+namespace LupeaEliseiLab7;
 using LupeaEliseiLab7.Models;
 
-namespace LupeaEliseiLab7;
 
 public partial class ProductPage : ContentPage
 {
@@ -12,13 +12,13 @@ public partial class ProductPage : ContentPage
 	}
     async void OnSaveButtonClicked(object sender, EventArgs e)
     {
-        var product = (Models.Product)BindingContext;
+        var product = (Product)BindingContext;
         await App.Database.SaveProductAsync(product);
         listView.ItemsSource = await App.Database.GetProductsAsync();
     }
     async void OnDeleteButtonClicked(object sender, EventArgs e)
     {
-        var product = listView.SelectedItem as Models.Product;
+        var product = listView.SelectedItem as Product;
         await App.Database.DeleteProductAsync(product);
         listView.ItemsSource = await App.Database.GetProductsAsync();
     }

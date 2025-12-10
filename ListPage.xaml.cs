@@ -1,4 +1,5 @@
 namespace LupeaEliseiLab7;
+using LupeaEliseiLab7.Models;
 
 
 public partial class ListPage : ContentPage
@@ -9,41 +10,58 @@ public partial class ListPage : ContentPage
 	}
 	async void OnSaveButtonClicked(object sender, EventArgs e)
 	{
-		var slist = (Models.ShopList)BindingContext;
+		var slist = (ShopList)BindingContext;
 		slist.Date = DateTime.UtcNow;
-		await App.Database.SaveShopListAsync(slist);
+        Shop selectedShop = (ShopPicker.SelectedItem as Shop);
+        slist.ShopID = selectedShop.ID;
+        await App.Database.SaveShopListAsync(slist);
 		await Navigation.PopAsync();
     }
 	async void OnDeleteButtonClicked(object sender, EventArgs e)
 		{
-		var slist = (Models.ShopList)BindingContext;
+		var slist = (ShopList)BindingContext;
 		await App.Database.DeleteShopListAsync(slist);
 		await Navigation.PopAsync();
     }
     async void OnChooseButtonClicked(object sender, EventArgs e)
     {
-        await Navigation.PushAsync(new ProductPage((Models.ShopList)
+        await Navigation.PushAsync(new ProductPage((ShopList)
        this.BindingContext)
         {
-            BindingContext = new Models.Product()
+            BindingContext = new Product()
         });
 
     }
     async void OnDeleteItemClicked(object sender, EventArgs e)
     {
-        Button button = (Button)sender;
-        Models.Product product = (Models.Product)button.BindingContext;
+        try
+        {
+            Button button = (Button)sender;
 
-        await App.Database.DeleteProductAsync(product);
+            var product = button.BindingContext as LupeaEliseiLab7.Models.Product;
 
-        var shopList = (Models.ShopList)BindingContext;
+            if (product != null)
+            {
+                await App.Database.DeleteProductAsync(product);
 
-        listView.ItemsSource = await App.Database.GetListProductsAsync(shopList.ID);
+                listView.ItemsSource = await App.Database.GetProductsAsync();
+            }
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlert("Eroare", ex.Message, "OK");
+        }
     }
     protected override async void OnAppearing()
     {
         base.OnAppearing();
-        var shopl = (Models.ShopList)BindingContext;
+        var items = await App.Database.GetShopsAsync();
+
+        ShopPicker.ItemsSource = (System.Collections.IList)items;
+
+        ShopPicker.ItemDisplayBinding = new Binding("ShopDetails");
+
+        var shopl = (ShopList)BindingContext;
 
         listView.ItemsSource = await App.Database.GetListProductsAsync(shopl.ID);
     }

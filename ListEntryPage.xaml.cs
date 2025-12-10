@@ -1,4 +1,6 @@
 namespace LupeaEliseiLab7;
+using LupeaEliseiLab7.Models;
+
 
 public partial class ListEntryPage : ContentPage
 {
@@ -15,7 +17,7 @@ public partial class ListEntryPage : ContentPage
 	{
 		await Navigation.PushAsync(new ListPage
 		{
-			BindingContext = new Models.ShopList()
+			BindingContext = new ShopList()
 		});
     }
 	async void OnListViewItemSelected(object sender, SelectedItemChangedEventArgs e)
@@ -24,7 +26,7 @@ public partial class ListEntryPage : ContentPage
 		{
 			await Navigation.PushAsync(new ListPage
 			{
-				BindingContext = e.SelectedItem as Models.ShopList
+				BindingContext = e.SelectedItem as ShopList
 			});
 		}
     }
